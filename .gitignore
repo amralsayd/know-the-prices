@@ -1,0 +1,20 @@
+.env
+.idea/
+*.iml
+.DS_Store
+
+# Built APKs
+dist/*
+!dist/.gitkeep
+
+# Flutter / Android
+project/.dart_tool/
+project/build/
+project/.flutter-plugins*
+project/android/.gradle/
+project/android/local.properties
+
+# Release signing key: losing it means users must uninstall (and lose data) to update
+*.jks
+*.keystore
+key.properties

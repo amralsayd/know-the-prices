@@ -1,0 +1,52 @@
+name: know_the_prices
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.8.0+16
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  archive: ^4.8.3
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  file_picker: ^13.6.3
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  flutter_onnxruntime: ^1.10.0
+  geolocator: ^14.2.0
+  http: ^1.7.0
+  image: ^4.15.1
+  image_cropper: ^12.2.1
+  image_picker: ^1.2.4
+  latlong2: ^0.10.1
+  mobile_scanner: ^7.5.1
+  package_info_plus: ^10.2.2
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  record: ^7.2.0
+  whisper_ggml: ^2.14.1
+  crypto: ^3.0.6
+  url_launcher: ^6.3.3
+  permission_handler: ^12.0.0
+
+dependency_overrides:
+  # التطبيق يسجل بالصيغة التي يقرؤها Whisper، فلا حاجة إلى FFmpeg.
+  ffmpeg_kit_flutter_new_min:
+    path: packages/ffmpeg_stub
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.15.1
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ocr/
+    - assets/brand/

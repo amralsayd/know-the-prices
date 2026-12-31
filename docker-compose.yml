@@ -1,0 +1,19 @@
+# Build toolbox only: the app itself runs on the phone, so there is no long-running service.
+services:
+  flutter:
+    build:
+      context: ./docker
+      args:
+        BASE_IMAGE: ghcr.io/cirruslabs/flutter@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8
+        HOST_UID: ${HOST_UID:-1000}
+    image: know-the-prices-flutter:3.44.0
+    restart: "no"
+    volumes:
+      - ./project:/app
+      - ./dist:/dist
+      - pub-cache:/cache/pub
+      - gradle-cache:/cache/gradle
+
+volumes:
+  pub-cache:
+  gradle-cache:

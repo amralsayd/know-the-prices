@@ -1,0 +1,6 @@
+name: ffmpeg_kit_flutter_new_min
+description: Empty stand-in for FFmpeg, which whisper_ggml only needs for audio that is not already 16 kHz WAV.
+version: 3.99.0
+publish_to: none
+environment:
+  sdk: ^3.12.0
