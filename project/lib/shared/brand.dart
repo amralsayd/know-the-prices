@@ -24,7 +24,23 @@ class AppTitle extends StatelessWidget {
         children: [
           const AppLogo(size: 28),
           const SizedBox(width: 10),
-          Flexible(child: Text(text, overflow: TextOverflow.ellipsis)),
+          Flexible(
+            child: LayoutBuilder(builder: (context, box) {
+              final line = TextPainter(
+                text: TextSpan(text: text, style: DefaultTextStyle.of(context).style),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                maxLines: 1,
+              )..layout();
+              final fits = line.width <= box.maxWidth;
+              line.dispose();
+              // العنوان الطويل يصغر وينزل إلى سطرين بدل أن يُقص.
+              return Text(text,
+                  maxLines: fits ? 1 : 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: fits ? null : const TextStyle(fontSize: 15, height: 1.2));
+            }),
+          ),
         ],
       );
 }

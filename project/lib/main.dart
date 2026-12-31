@@ -54,12 +54,14 @@ class _KnowThePricesAppState extends State<KnowThePricesApp> {
           colorSchemeSeed: const Color(0xFF1B7F3B),
           inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
         ),
-        // يرفع محتوى كل الشاشات والنوافذ السفلية فوق شريط التنقل في الجوال.
-        builder: (context, child) => ColoredBox(
-          color: Theme.of(context).colorScheme.surface,
-          child: SafeArea(top: false, minimum: const EdgeInsets.only(bottom: 8), child: child!),
+        // شاشة الفتح تملأ الشاشة كلها، وما بعدها يُرفع مع النوافذ السفلية فوق شريط التنقل.
+        builder: (context, child) => OpeningScreen(
+          child: ColoredBox(
+            color: Theme.of(context).colorScheme.surface,
+            child: SafeArea(top: false, minimum: const EdgeInsets.only(bottom: 8), child: child!),
+          ),
         ),
-        home: OpeningScreen(child: StreamBuilder(
+        home: StreamBuilder(
           stream: _profile,
           builder: (_, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) return const Scaffold();
@@ -69,6 +71,6 @@ class _KnowThePricesAppState extends State<KnowThePricesApp> {
             // المفتاح يعيد بناء القائمة بالعملة الجديدة عند تغيير الدولة.
             return ProductsPage(key: ValueKey(profile.country));
           },
-        )),
+        ),
       );
 }

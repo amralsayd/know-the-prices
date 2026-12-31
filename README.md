@@ -51,7 +51,7 @@ Run the tests, then build the APK:
 
 ```bash
 docker compose run --rm flutter flutter test --timeout 40s
-docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.0.apk'
+docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.1.apk'
 ```
 
 A release build needs the [signing key](#signing-key).
@@ -118,7 +118,7 @@ Photo search is measured the same way with `tool/photo_bench.dart`; the top of t
 
 ## Status
 
-Version 0.8.0 is built and waiting to be tried on a phone. The remaining phases are in `docs/plan-know-the-prices.md`.
+Version 0.8.1 is built and waiting to be tried on a phone. The remaining phases are in `docs/plan-know-the-prices.md`.
 
 ## Environment variables
 

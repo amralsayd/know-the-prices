@@ -11,6 +11,11 @@ class Release {
 
 /// الأحدث أولًا. أضف عنصرًا هنا مع كل رفع لرقم النسخة في pubspec.yaml.
 List<Release> get releases => [
+  Release('0.8.1', '31/12/2026', [
+    tr('أسماء المنتجات والعناوين الطويلة تظهر في سطرين بدل أن تُقص', 'Long product names and titles use two lines instead of being cut off'),
+    tr('شاشة الفتح تملأ الشاشة كلها', 'The opening screen fills the whole display'),
+    tr('تصحيح الفاصلة في قائمة الأسعار بالإنجليزية', 'Correct comma in the English price list'),
+  ]),
   Release('0.8.0', '29/12/2026', [
     tr('التطبيق بالعربية أو الإنجليزية، من صفحة «الإعدادات»', 'The app in Arabic or English, from the “Settings” page'),
     tr('أيقونة جديدة، وشعار كبير عند الفتح ومصغر في الصفحات', 'New icon, large when the app opens and small on its pages'),

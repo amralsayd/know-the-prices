@@ -51,7 +51,7 @@ docker compose run --rm flutter flutter --version
 
 ```bash
 docker compose run --rm flutter flutter test --timeout 40s
-docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.0.apk'
+docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.1.apk'
 ```
 
 يحتاج بناء نسخة الإصدار إلى [مفتاح التوقيع](#مفتاح-التوقيع).
@@ -118,7 +118,7 @@ docker rm -f ktp-ocr
 
 ## الحالة
 
-النسخة 0.8.0 مبنية، وبانتظار التجربة على الجوال. بقية المراحل في الملف `docs/plan-know-the-prices.md`.
+النسخة 0.8.1 مبنية، وبانتظار التجربة على الجوال. بقية المراحل في الملف `docs/plan-know-the-prices.md`.
 
 ## متغيرات البيئة
 

@@ -623,6 +623,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Bargain, excellent price'), findsOneWidget);
     noArabic('product');
+    await tester.scrollUntilVisible(find.byTooltip('Edit price'), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Panda, '), findsOneWidget);
+    noArabic('recorded prices');
     await tester.pageBack();
     await tester.pumpAndSettle();
     noArabic('products with item');

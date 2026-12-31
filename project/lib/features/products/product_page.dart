@@ -277,7 +277,7 @@ class _ProductPageState extends State<ProductPage> {
             contentPadding: EdgeInsets.zero,
             leading: SavedPhoto(e.storePhoto, size: 40, icon: Icons.storefront),
             title: Text('${formatAmount(e.price.amount)} ${currencyName(e.price.currency)}'),
-            subtitle: Text('${e.store}، ${formatDate(e.price.createdAt)}'),
+            subtitle: Text('${e.store}${tr('،', ',')} ${formatDate(e.price.createdAt)}'),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
