@@ -17,7 +17,15 @@ An Android app, built with Flutter, that tells you whether the price in front of
 - **Back up and share:** save everything to a file, or send chosen products to another user, who can merge them without duplicates.
 - **Arabic and English,** switched from Settings.
 
-### Privacy and internet use
+## Screenshots
+
+These are the app's own screens, drawn with sample products, stores and prices.
+
+| Opening | Your products | Is it a good price? | Settings |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/opening-en.png" width="200" alt="Opening screen with the app logo"> | <img src="docs/screenshots/products-en.png" width="200" alt="Product list with lowest and highest prices"> | <img src="docs/screenshots/price-check-en.png" width="200" alt="Product page judging 22.50 as an excellent price"> | <img src="docs/screenshots/settings-en.png" width="200" alt="Settings page with the language switch"> |
+
+## Privacy and internet use
 
 There is no account and no server. Label, photo and voice analysis runs on the phone. The app uses the internet in two cases only:
 
