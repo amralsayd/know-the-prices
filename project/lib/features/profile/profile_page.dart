@@ -6,14 +6,11 @@ import '../../shared/app.dart';
 import '../../domain/language.dart';
 import '../../shared/brand.dart';
 
-const ageGroups = ['أقل من 18', '18 - 24', '25 - 34', '35 - 44', '45 - 54', '55 فأكثر'];
+const ageGroups = ['18 - 24', '25 - 34', '35 - 44', '45 - 54', '55 فأكثر'];
 
 /// القيمة المحفوظة عربية، والمعروض بلغة الواجهة.
-String _ageLabel(String group) => group == ageGroups.first
-    ? tr(group, 'Under 18')
-    : group == ageGroups.last
-        ? tr(group, '55 or older')
-        : group;
+String _ageLabel(String group) =>
+    group == ageGroups.last ? tr(group, '55 or older') : group;
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -41,7 +38,10 @@ class _ProfileFormState extends State<_ProfileForm> {
   final _form = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.profile.name);
   late final _email = TextEditingController(text: widget.profile.email);
-  late String? _age = widget.profile.ageGroup;
+
+  /// فئة حُذفت من القائمة، أو جاءت من نسخة احتياطية قديمة، تُعرض «غير محدد».
+  late String? _age =
+      ageGroups.contains(widget.profile.ageGroup) ? widget.profile.ageGroup : null;
   late String _country = widget.profile.country;
 
   @override

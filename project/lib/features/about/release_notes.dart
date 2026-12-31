@@ -11,6 +11,11 @@ class Release {
 
 /// الأحدث أولًا. أضف عنصرًا هنا مع كل رفع لرقم النسخة في pubspec.yaml.
 List<Release> get releases => [
+  Release('0.8.2', '31/12/2026', [
+    tr('صفحة «سياسة الخصوصية» في الإعدادات', '“Privacy policy” page in Settings'),
+    tr('وصف أدق لاستخدام الإنترنت، ومنه البيانات التشخيصية لقارئ الباركود', 'A more accurate description of internet use, including the barcode reader\'s diagnostic data'),
+    tr('الفئات العمرية تبدأ من 18 سنة', 'Age groups start at 18'),
+  ]),
   Release('0.8.1', '31/12/2026', [
     tr('أسماء المنتجات والعناوين الطويلة تظهر في سطرين بدل أن تُقص', 'Long product names and titles use two lines instead of being cut off'),
     tr('شاشة الفتح تملأ الشاشة كلها', 'The opening screen fills the whole display'),

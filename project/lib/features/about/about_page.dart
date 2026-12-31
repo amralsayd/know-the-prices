@@ -25,7 +25,7 @@ class AboutPage extends StatelessWidget {
                 const Center(child: AppLogo(size: 120)),
                 const SizedBox(height: 8),
                 Text(tr('اعرف سعرها', 'Know the Prices'), textAlign: TextAlign.center, style: text.headlineSmall),
-                Text(tr('بياناتك محفوظة على جوالك فقط.', 'Your data is stored on your phone only.'), textAlign: TextAlign.center),
+                Text(tr('منتجاتك وأسعارك وصورك محفوظة على جوالك فقط.', 'Your products, prices and photos are stored on your phone only.'), textAlign: TextAlign.center),
                 const SizedBox(height: 16),
                 _row(tr('النسخة', 'Version'), info.version),
                 if (current != null) _row(tr('تاريخ الإصدار', 'Release date'), current.date),

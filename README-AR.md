@@ -27,10 +27,13 @@
 
 ## الخصوصية واستخدام الإنترنت
 
-لا يوجد حساب ولا خادم. تحليل البطاقات والصور والصوت يتم على الجوال. يستخدم التطبيق الإنترنت في حالتين فقط:
+لا يوجد حساب ولا خادم. تحليل البطاقات والصور والصوت يتم على الجوال. يستخدم التطبيق الإنترنت في ثلاث حالات فقط:
 
 - تحميل خاصية إضافية، بعد أن ترى حجمها ومصدرها وتوافق.
-- فتح خريطة المتاجر الاختيارية، فتُحمّل صور الخريطة وأسماء المتاجر من خدمات OpenStreetMap للمنطقة المعروضة.
+- فتح خريطة المتاجر الاختيارية، فتُحمّل صور الخريطة وأسماء المتاجر من خدمات OpenStreetMap للمنطقة المعروضة. وقد تدل هذه المنطقة على موقعك.
+- بيانات تشخيصية قد ترسلها مكتبة الباركود ML Kit من Google، مثل طراز الجوال وقياسات الأداء. لا تشمل صورك أو أسعارك.
+
+النص الكامل في [سياسة الخصوصية](docs/privacy.html)، وهو موجود أيضًا داخل التطبيق في الإعدادات.
 
 ## المتطلبات
 
@@ -51,7 +54,7 @@ docker compose run --rm flutter flutter --version
 
 ```bash
 docker compose run --rm flutter flutter test --timeout 40s
-docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.1.apk'
+docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.2.apk'
 ```
 
 يحتاج بناء نسخة الإصدار إلى [مفتاح التوقيع](#مفتاح-التوقيع).
@@ -69,6 +72,8 @@ scripts/release.sh   # اختبار وبناء ثم تثبيت على الجوا
 scripts/install.sh   # تثبيت آخر نسخة مبنية فقط
 ```
 
+للنشر على Google Play اتبع الملف `docs/play-store.md`، وفيه أمر بناء الحزمة ونصوص المتجر وإجابات النماذج.
+
 التثبيت يحدّث التطبيق مع بقاء بياناته. مع كل نسخة جديدة:
 
 1. ارفع رقم `version` في الملف `project/pubspec.yaml`.
@@ -82,7 +87,7 @@ scripts/install.sh   # تثبيت آخر نسخة مبنية فقط
 | `project/tool/` | أدوات القياس وملفات الشعار الأصلية |
 | `scripts/` | أوامر الإصدار والتثبيت |
 | `docker/` | حاوية البناء |
-| `docs/` | خطة التطوير ومراحلها |
+| `docs/` | خطة التطوير، ودليل Google Play، وسياسة الخصوصية، وصور المتجر |
 | `dist/` | ملفات الـ APK المبنية، وهي خارج git |
 
 ## الخصائص الإضافية
@@ -118,7 +123,7 @@ docker rm -f ktp-ocr
 
 ## الحالة
 
-النسخة 0.8.1 مبنية، وبانتظار التجربة على الجوال. بقية المراحل في الملف `docs/plan-know-the-prices.md`.
+النسخة 0.8.2 مبنية، وبانتظار التجربة على الجوال. بقية المراحل في الملف `docs/plan-know-the-prices.md`.
 
 ## متغيرات البيئة
 

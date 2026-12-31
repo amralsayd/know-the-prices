@@ -23,6 +23,7 @@ import 'package:know_the_prices/features/addons/addon_sheet.dart';
 import 'package:know_the_prices/features/about/release_notes.dart';
 import 'package:know_the_prices/features/permissions/permissions_page.dart';
 import 'package:know_the_prices/features/photo_search/photo_matcher.dart';
+import 'package:know_the_prices/features/profile/profile_page.dart';
 import 'package:know_the_prices/features/shelf_label/digit_heights.dart';
 import 'package:know_the_prices/features/shelf_label/label_parser.dart';
 import 'package:know_the_prices/features/shelf_label/ocr_engine.dart';
@@ -516,6 +517,19 @@ void main() {
     expect(find.text('الكاميرا: غير مسموحة'), findsOneWidget);
   });
 
+  testWidgets('فئة عمرية محذوفة تُعرض غير محدد ولا توقف الصفحة', (tester) async {
+    db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    await tester.runAsync(() => db.saveProfile(country: 'SA', name: 'سالم', ageGroup: 'أقل من 18'));
+    await tester.pumpWidget(const MaterialApp(home: ProfilePage()));
+    // القراءة من قاعدة البيانات تتم خارج وقت الاختبار.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pumpAndSettle();
+    expect(find.text('سالم'), findsOneWidget);
+    expect(find.text('غير محدد'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(db.close);
+  });
+
   testWidgets('السيناريو: اختيار الدولة ثم إضافة منتج ثم الحكم على سعر جديد', (tester) async {
     photosDir = Directory.systemTemp;
     db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
@@ -653,6 +667,7 @@ void main() {
     for (final path in [
       ['Categories'], ['Stores'], ['Backup and sharing'], ['About'], ['Settings'], //
       ['Settings', 'My details'], ['Settings', 'Extra features'], ['Settings', 'Permissions'],
+      ['Settings', 'Privacy policy'],
     ]) {
       await visit(path);
     }

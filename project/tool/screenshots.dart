@@ -17,6 +17,11 @@ import 'package:know_the_prices/main.dart';
 import 'package:know_the_prices/shared/app.dart';
 import 'package:know_the_prices/shared/app_language.dart';
 
+// للقطات متجر Google Play أضف: -e STORE=1، فتصبح 1080×1920 دون إطار.
+final _store = Platform.environment['STORE'] == '1';
+final _ratio = _store ? 2.5 : 2.0;
+final _corner = BorderRadius.circular(_store ? 0 : 28);
+
 final _frame = GlobalKey();
 
 Future<void> _loadFonts() async {
@@ -80,8 +85,8 @@ void main() {
       db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
       await tester.runAsync(_fill);
       tester.view
-        ..devicePixelRatio = 2
-        ..physicalSize = const Size(780, 1600);
+        ..devicePixelRatio = _ratio
+        ..physicalSize = _store ? const Size(1080, 1920) : const Size(780, 1600);
       addTearDown(tester.view.reset);
 
       Future<void> settle() => tester.pumpAndSettle(
@@ -95,7 +100,7 @@ void main() {
         }
         await tester.runAsync(() async {
           final boundary = _frame.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-          final image = await boundary.toImage(pixelRatio: 2);
+          final image = await boundary.toImage(pixelRatio: _ratio);
           final png = await image.toByteData(format: ui.ImageByteFormat.png);
           File('/shots/$name-$language.png').writeAsBytesSync(png!.buffer.asUint8List());
         });
@@ -107,11 +112,13 @@ void main() {
       await tester.pumpWidget(RepaintBoundary(
         key: _frame,
         child: Container(
-          foregroundDecoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFB8BDB9), width: 2),
-              borderRadius: BorderRadius.circular(28)),
+          foregroundDecoration: _store
+              ? null
+              : BoxDecoration(
+                  border: Border.all(color: const Color(0xFFB8BDB9), width: 2),
+                  borderRadius: _corner),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: _corner,
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               locale: app.locale,

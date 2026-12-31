@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../domain/language.dart';
 import '../../shared/app_language.dart';
 import '../../shared/brand.dart';
+import '../about/privacy_page.dart';
 import '../addons/addons_page.dart';
 import '../permissions/permissions_page.dart';
 import '../profile/profile_page.dart';
@@ -43,6 +44,12 @@ class SettingsPage extends StatelessWidget {
                 tr('الصلاحيات', 'Permissions'),
                 tr('الكاميرا والميكروفون والموقع', 'Camera, microphone and location'),
                 const PermissionsPage(),
+              ),
+              (
+                Icons.privacy_tip_outlined,
+                tr('سياسة الخصوصية', 'Privacy policy'),
+                tr('ما يُحفظ على جوالك وما يُرسل عبر الإنترنت', 'What stays on your phone and what is sent'),
+                const PrivacyPage(),
               ),
             ])
               ListTile(

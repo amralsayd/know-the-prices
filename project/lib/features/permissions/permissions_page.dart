@@ -120,7 +120,8 @@ class _PermissionsPageState extends State<PermissionsPage> {
               ),
             const SizedBox(height: 16),
             Text(tr('الإنترنت: لا يعرض له أندرويد مفتاحًا. يستخدمه التطبيق لتحميل خاصية وافقت عليها، '
-                'ولخريطة المتاجر عندما تفتحها.', 'Internet: Android offers no switch for it. The app uses it to download a feature you approved, and for the store map when you open it.')),
+                'ولخريطة المتاجر عندما تفتحها. وقارئ الباركود من Google قد يرسل بيانات تشخيصية عن الجوال والأداء، دون صورك أو أسعارك. '
+                'التفاصيل في «سياسة الخصوصية».', 'Internet: Android offers no switch for it. The app uses it to download a feature you approved, and for the store map when you open it. Google\'s barcode reader may also send diagnostic data about the phone and performance, without your photos or prices. See “Privacy policy” for details.')),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: _openSettings,

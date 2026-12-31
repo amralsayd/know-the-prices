@@ -27,10 +27,13 @@ These are the app's own screens, drawn with sample products, stores and prices.
 
 ## Privacy and internet use
 
-There is no account and no server. Label, photo and voice analysis runs on the phone. The app uses the internet in two cases only:
+There is no account and no server. Label, photo and voice analysis runs on the phone. The app uses the internet in three cases only:
 
 - Downloading an optional feature, after you see its size and source and approve it.
-- Opening the optional store map, which loads map tiles and store names from OpenStreetMap services for the area shown.
+- Opening the optional store map, which loads map tiles and store names from OpenStreetMap services for the area shown. That area can reveal your location.
+- Diagnostic data that Google's ML Kit barcode library may send, such as the phone model and performance measurements. It does not include your photos or prices.
+
+The full [privacy policy](docs/privacy.html) is also in the app, under Settings.
 
 ## Requirements
 
@@ -51,7 +54,7 @@ Run the tests, then build the APK:
 
 ```bash
 docker compose run --rm flutter flutter test --timeout 40s
-docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.1.apk'
+docker compose run --rm flutter bash -c 'flutter build apk --release --target-platform android-arm64 && cp build/app/outputs/flutter-apk/app-release.apk /dist/know-the-prices-0.8.2.apk'
 ```
 
 A release build needs the [signing key](#signing-key).
@@ -69,6 +72,8 @@ scripts/release.sh   # test, build, then install on the connected phone
 scripts/install.sh   # install the latest built APK only
 ```
 
+To publish on Google Play, follow `docs/play-store.md`, which has the bundle command, store texts and form answers.
+
 Installing updates the app and keeps its data. For each new version:
 
 1. Raise `version` in `project/pubspec.yaml`.
@@ -82,7 +87,7 @@ Installing updates the app and keeps its data. For each new version:
 | `project/tool/` | Measurement tools and the original logo files |
 | `scripts/` | Release and install scripts |
 | `docker/` | Build container |
-| `docs/` | Development plan and phases (in Arabic) |
+| `docs/` | Development plan, Google Play guide (both in Arabic), privacy policy and store images |
 | `dist/` | Built APKs, not tracked by git |
 
 ## Optional features
@@ -118,7 +123,7 @@ Photo search is measured the same way with `tool/photo_bench.dart`; the top of t
 
 ## Status
 
-Version 0.8.1 is built and waiting to be tried on a phone. The remaining phases are in `docs/plan-know-the-prices.md`.
+Version 0.8.2 is built and waiting to be tried on a phone. The remaining phases are in `docs/plan-know-the-prices.md`.
 
 ## Environment variables
 

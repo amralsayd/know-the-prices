@@ -1,7 +1,7 @@
 name: know_the_prices
-description: "A new Flutter project."
+description: "Know whether a price is good by comparing it with the prices you recorded."
 publish_to: 'none'
-version: 0.8.1+17
+version: 0.8.2+18
 
 environment:
   sdk: ^3.12.0

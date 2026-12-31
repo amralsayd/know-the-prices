@@ -130,6 +130,11 @@ class _StoreFormPageState extends State<StoreFormPage> {
                   icon: const Icon(Icons.map_outlined),
                   label: Text(tr('تحديد من الخريطة (يحتاج إنترنت)', 'Choose on the map (needs internet)')),
                 ),
+              if (widget.store != null)
+                Text(
+                  tr('عند فتح الخريطة تُرسل المنطقة المعروضة إلى خدمات OpenStreetMap لتحميلها، وقد تدل على موقعك.', 'Opening the map sends the area shown to OpenStreetMap services to load it. This may reveal your location.'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               const SizedBox(height: 24),
               FilledButton(onPressed: _busy ? null : _save, child: Text(tr('حفظ', 'Save'))),
             ],

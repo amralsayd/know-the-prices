@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- الإنترنت لخريطة المتاجر فقط، ولا تُرسل أي بيانات محفوظة. -->
+    <!-- الإنترنت للخريطة وتحميل الخصائص الإضافية، وتستخدمه مكتبة ML Kit لبياناتها التشخيصية. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
